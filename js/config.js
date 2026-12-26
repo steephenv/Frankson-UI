@@ -8,7 +8,7 @@
   window.APP_CONFIG = {
     API_BASE_URL: isLocal
       ? 'http://localhost:4000/api'
-      : 'https://api.yourweddingdomain.com/api', // PLACEHOLDER: your production API
+      : 'https://frankson-backend.onrender.com/api',
 
     // Optional. With a Google Maps JavaScript API key (restricted to your domain in Google Cloud)
     // both venues appear on one styled map. Without it, a standard Google map shows one venue at a time.
