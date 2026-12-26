@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clara &amp; Julian, 2 October 2027</title>
+  <meta name="description" content="Save the date. Our story, the celebrations, and a place to leave us a letter.">
+  <meta name="theme-color" content="#302B28">
+  <!-- PLACEHOLDER: names, date and domain. WhatsApp reads these tags directly, so they must be edited here. -->
+  <link rel="canonical" href="https://www.yourweddingdomain.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clara &amp; Julian, 2 October 2027">
+  <meta property="og:description" content="Save the date. Our story, the celebrations, and a place to leave us a letter.">
+  <meta property="og:url" content="https://www.yourweddingdomain.com/">
+  <meta property="og:image" content="https://www.yourweddingdomain.com/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clara and Julian walking across a hillside at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/images/hero-1200.webp" imagesrcset="assets/images/hero-640.webp 640w, assets/images/hero-1200.webp 1200w, assets/images/hero.webp 2000w" imagesizes="max(100vw, 150vh)">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/config.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-tone="light">
+    <a class="site-header__mark" href="#top" aria-label="Back to the beginning" data-monogram>CJ</a>
+    <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button class="menu__close" type="button">Close</button>
+    <nav aria-label="Main">
+      <ul class="menu__list">
+        <li><a href="#invitation">The invitation</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#celebrations">Celebrations</a></li>
+        <li><a href="#gallery">Photographs</a></li>
+        <li><a href="#venues">Finding us</a></li>
+        <li><a href="#letters">Letters</a></li>
+      </ul>
+    </nav>
+    <p class="menu__date" data-date="weddingDate">2 October 2027</p>
+  </dialog>
+
+  <!-- Opening: an envelope that gives way to the first frame -->
+  <section class="intro" id="intro" aria-label="Invitation">
+    <div class="intro__stage">
+      <div class="envelope" id="intro-envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__card">
+          <p class="envelope__card-names"><span data-text="couple.partnerOne">Clara</span> <i>&amp;</i> <span data-text="couple.partnerTwo">Julian</span></p>
+        </div>
+        <div class="envelope__pocket"></div>
+        <div class="envelope__flap"></div>
+        <button class="seal" id="intro-seal" type="button" aria-label="Open the invitation"><span data-monogram>CJ</span></button>
+      </div>
+      <div class="intro__actions">
+        <button class="button button--light" id="intro-music" type="button">Open with music</button>
+        <button class="button button--light" id="intro-quiet" type="button">Open quietly</button>
+      </div>
+    </div>
+    <button class="intro__skip" id="intro-skip" type="button">Skip introduction</button>
+  </section>
+
+  <main id="main">
+    <section class="hero" id="top" data-tone="light" aria-label="Save the date">
+      <div class="hero__media" data-hero-media>
+        <img data-image="content.hero.image" data-sizes="max(100vw, 150vh)" src="assets/images/hero-1200.webp" srcset="assets/images/hero-640.webp 640w, assets/images/hero-1200.webp 1200w, assets/images/hero.webp 2000w" sizes="max(100vw, 150vh)" alt="" fetchpriority="high">
+      </div>
+      <canvas class="hero__particles" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="hero__overline" data-hero-item data-text="content.hero.overline">Save the date</p>
+        <h1 class="hero__names">
+          <span class="mask"><span class="hero__name" data-hero-line data-text="couple.partnerOne">Clara</span></span>
+          <span class="mask hero__second"><span data-hero-line><i class="hero__amp">&amp;</i><span class="hero__name" data-text="couple.partnerTwo">Julian</span></span></span>
+        </h1>
+        <div class="hero__meta" data-hero-item>
+          <p data-date="weddingDate">2 October 2027</p>
+          <p data-text="content.hero.location">Fort Kochi, Kerala</p>
+        </div>
+      </div>
+      <a class="hero__scroll" href="#invitation" data-hero-item aria-label="Continue to the invitation"><span></span></a>
+      <div class="hero__bar hero__bar--top" aria-hidden="true"></div>
+      <div class="hero__bar hero__bar--bottom" aria-hidden="true"></div>
+    </section>
+
+    <section class="invitation" id="invitation" data-tone="dark" aria-label="The invitation">
+      <div class="invitation__text">
+        <p class="invitation__words" data-text="content.invitation.text" data-reveal="words">Come and stand beside us.</p>
+        <p class="script invitation__signature" data-text="content.invitation.signature" data-reveal="rise">With our families</p>
+      </div>
+      <figure class="invitation__image" data-reveal="clip-left">
+        <img data-image="content.invitation.image" data-sizes="(min-width: 900px) 55vw, 100vw" alt="" loading="lazy" data-parallax>
+      </figure>
+    </section>
+
+    <section class="story" id="story" data-tone="dark" aria-labelledby="story-title">
+      <h2 class="display story__title" id="story-title" data-text="content.story.heading" data-reveal="lines">How we got here</h2>
+      <div class="story__track">
+        <svg class="thread" aria-hidden="true"><path class="thread__ghost"></path><path class="thread__line" pathLength="1"></path></svg>
+        <ol class="story__chapters" id="chapters"></ol>
+      </div>
+    </section>
+
+    <section class="countdown" id="countdown" data-tone="light" aria-labelledby="countdown-title">
+      <div class="countdown__media"><img data-image="content.countdown.image" data-sizes="100vw" alt="" loading="lazy" data-parallax></div>
+      <div class="countdown__content">
+        <h2 class="display" id="countdown-title" data-reveal="lines"></h2>
+        <div id="countdown-body"></div>
+      </div>
+    </section>
+
+    <section class="celebrations" id="celebrations" data-tone="dark" aria-labelledby="celebrations-title">
+      <h2 class="visually-hidden" id="celebrations-title">Celebrations</h2>
+      <div id="events"></div>
+    </section>
+
+    <section class="gallery" id="gallery" data-tone="light" aria-labelledby="gallery-title">
+      <div id="gallery-hero"></div>
+      <div class="gallery__head">
+        <h2 class="display" id="gallery-title" data-reveal="lines">Photographs</h2>
+        <div class="gallery__filters" id="gallery-filters" role="group" aria-label="Filter photographs"></div>
+      </div>
+      <div class="gallery__masonry" id="gallery-masonry"></div>
+      <div class="gallery__more"><button class="button button--light" id="gallery-more" type="button" hidden>Show more photographs</button></div>
+      <div class="filmstrip" id="filmstrip" hidden></div>
+      <div id="film"></div>
+    </section>
+
+    <section class="venues" id="venues" data-tone="dark" aria-labelledby="venues-title">
+      <div class="venues__side">
+        <h2 class="display" id="venues-title" data-reveal="lines">Finding us</h2>
+        <div id="venue-list"></div>
+      </div>
+      <div class="venues__map" id="map"></div>
+    </section>
+
+    <section class="letters" id="letters" data-tone="light" aria-labelledby="letters-title">
+      <div class="letters__head">
+        <h2 class="display" id="letters-title" data-reveal="lines">Letters of love</h2>
+        <p data-reveal="rise">Break a seal to read what our people have written, then leave us a letter of your own.</p>
+      </div>
+      <div class="letters__post" id="letters-post"></div>
+      <p class="letters__all"><a class="link link--light" href="guestbook.html">Read every letter</a></p>
+      <div id="letter-form"></div>
+    </section>
+
+    <section class="closing" id="closing" data-tone="light" aria-labelledby="closing-title">
+      <div class="closing__media"><img data-image="content.closing.image" data-sizes="max(100vw, 150vh)" alt="" loading="lazy" data-parallax></div>
+      <div class="closing__content">
+        <h2 class="closing__title" id="closing-title" data-text="content.closing.heading" data-reveal="lines">And so it begins</h2>
+        <p class="closing__message" data-text="content.closing.message" data-reveal="rise"></p>
+        <svg class="knot" viewBox="0 0 400 120" aria-hidden="true"><path pathLength="1" d="M0 84 C70 84 118 84 158 62 C196 41 204 14 232 14 C262 14 262 62 232 74 C214 81 186 81 168 74 C138 62 138 14 168 14 C196 14 204 41 242 62 C282 84 330 84 400 84"/></svg>
+        <p class="closing__names" data-couple data-reveal="rise">Clara &amp; Julian</p>
+        <p data-date="weddingDate" data-reveal="rise">2 October 2027</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-couple>Clara &amp; Julian</span>, <span data-date="weddingDate">2 October 2027</span></p>
+    <p class="site-footer__sample" data-sample hidden>Sample content: every name, date, address and photograph here is a placeholder.</p>
+  </footer>
+</body>
+</html>

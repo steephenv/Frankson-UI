@@ -1,0 +1,25 @@
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: page-out .5s ease both; }
+::view-transition-new(root) { animation: page-in .9s cubic-bezier(.19, 1, .22, 1) both; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+
+@keyframes thread-drop { 0% { transform: scaleY(0); } 55%, 70% { transform: scaleY(1); transform-origin: top; } 71% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* Film grain: one small tile, shifted in steps. No blending, so it stays cheap on phones. */
+.has-grain body::after { content: ''; position: fixed; z-index: 90; inset: -110px; pointer-events: none; background: url(../assets/textures/grain.png); opacity: .6; animation: grain 1s steps(1) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-60px, 40px); } 40% { transform: translate(50px, -70px); } 60% { transform: translate(-30px, -50px); } 80% { transform: translate(80px, 60px); } }
+
+.js:not(.ready) :is([data-hero-item], [data-hero-line]) { visibility: hidden; }
+dialog.menu[open], .lightbox[open] { animation: curtain .7s var(--ease); }
+@keyframes curtain { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+section:focus { outline: none; }
+.word, .line { display: inline-block; }
+.line-mask { display: block; overflow: clip; padding-bottom: .16em; margin-bottom: -.16em; }
+.line-mask .line { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  .thread__line, .knot path { stroke-dasharray: none !important; }
+}

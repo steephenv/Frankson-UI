@@ -1,0 +1,64 @@
+@media (max-width: 860px) {
+  :root { --section: 6rem; }
+  .hero__content { inset-block-start: 5.5rem; }
+  .hero__names { --fit: min(27vw, calc(150vw / var(--name-length, 7)), 20svh); }
+  .hero__second { padding-left: calc(.06em + 6vw); }
+  .hero__meta { position: static; text-align: left; margin-top: 1.4rem; font-size: 1.4rem; }
+  .hero__media img { object-position: 50% 100%; }
+
+  .invitation { display: flex; flex-direction: column; align-items: stretch; gap: 3.5rem; padding-bottom: 5rem; }
+  .invitation__text { padding: 0 var(--gutter); }
+  .invitation__image { margin-left: 18vw; aspect-ratio: 1; }
+
+  /* The thread runs down the left margin; photographs step in and out from it. */
+  .chapter { display: block; padding-left: calc(var(--gutter) + 1.6rem); }
+  .chapter .chapter__knot, .chapter:nth-child(odd) .chapter__knot, .chapter:nth-child(even) .chapter__knot { top: calc(100% - 9.5rem); left: var(--gutter); }
+  .chapter:nth-child(odd) .chapter__text, .chapter:nth-child(even) .chapter__text { padding: 1.6rem var(--gutter) 0 0; }
+  .chapter:nth-child(n) .story__photo { aspect-ratio: 5 / 4; }
+  .chapter:nth-child(3n+2) .story__photo { aspect-ratio: 4 / 5; }
+  .chapter:nth-child(even) .story__photo { margin-right: var(--gutter); }
+  .chapter:nth-child(even) .chapter__knot { left: calc(var(--gutter) + .35rem); }
+
+  .countdown__units { grid-template-columns: repeat(6, 1fr); }
+  .countdown__unit { grid-column: span 2; }
+  .countdown__unit:first-child { grid-column: 1 / -1; padding-bottom: .75rem; border-bottom: 1px solid rgb(245 240 232 / .2); }
+  .countdown__unit:first-child .countdown__value { font-size: 9rem; }
+  .countdown__unit:nth-child(2) { border-left: 0; padding-left: 0; }
+
+  .celebrations { padding-top: 0; }
+  .event { display: block; }
+  .event:nth-child(even) .event__photo { margin-left: 12vw; }
+  .event:nth-child(odd) .event__photo { margin-right: 12vw; }
+  .event:nth-child(n) .event__body { padding: 0 var(--gutter); margin: 1.75rem 0 0; }
+  .event__title { font-size: clamp(3.4rem, 17vw, 7rem); }
+
+  .gallery__lead { height: 72svh; }
+  .venues { grid-template-columns: 1fr; }
+  .venues__side { padding-right: var(--gutter); padding-bottom: 3rem; }
+  .venues__map { min-height: 70svh; }
+  .letters__head { grid-template-columns: 1fr; }
+  .letters__post { flex-direction: column; align-items: center; gap: 1.75rem; }
+  .posted { flex: none; width: min(74vw, 22rem); }
+  .posted:nth-child(n) { translate: 0 0; }
+  .posted:nth-child(odd) { margin-right: 12vw; }
+  .posted:nth-child(even) { margin-left: 12vw; }
+  .closing { min-height: calc(92svh + 22rem); }
+}
+@media (max-width: 560px) {
+  .write__row { grid-template-columns: 1fr; }
+  .intro__actions { flex-direction: column; width: min(78vw, 20rem); }
+  .lightbox__bar { flex-wrap: wrap; }
+  .lightbox__caption { flex-basis: 100%; order: -1; }
+  .lightbox__count { margin-right: auto; }
+  .player { height: 3rem; }
+  .player button { width: 3rem; height: 3rem; }
+}
+/* Phones do not allow a page to change the volume, so only play and mute are offered there. */
+@media (hover: none) and (pointer: coarse) {
+  .player input { display: none; }
+  .player.is-playing .player__more, .player:is(:focus-within, .is-open) .player__more { width: 3rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .intro__stage { grid-template-columns: auto auto; align-items: center; }
+  .hero__names { --fit: min(17vw, 30svh); }
+}
