@@ -2,11 +2,6 @@ import { h, picture, posterFor } from '../utils.js';
 import { field, onSubmit } from '../forms.js';
 import { act, adminRequest, checkbox, confirmAction, mediaField, openModal, openPreview, startPage, toast, upload } from './common.js';
 
-const measure = async (file) => {
-  if (!file.type.startsWith('image/')) return {};
-  try { const { width, height } = await createImageBitmap(file); return { width, height }; } catch { return {}; }
-};
-
 startPage('Photographs', async ({ body, actions }) => {
   let items = [];
   const list = h('ul', { class: 'photos' });
@@ -16,7 +11,7 @@ startPage('Photographs', async ({ body, actions }) => {
     const failed = [];
     for (const [i, file] of files.entries()) {
       progress.textContent = `Uploading ${i + 1} of ${files.length}`;
-      try { await upload('/gallery', file, await measure(file)); } catch (error) { failed.push(`${file.name}: ${error.message}`); }
+      try { await upload('/gallery', file); } catch (error) { failed.push(`${file.name}: ${error.message}`); }
     }
     picker.value = '';
     progress.textContent = failed.join(' ');

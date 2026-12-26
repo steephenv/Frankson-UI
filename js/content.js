@@ -89,10 +89,7 @@ export default {
       "sampleContent": true
     },
     "weddingDate": "2027-10-02T10:30:00.000Z",
-    "timezone": "Asia/Kolkata",
-    "features": {
-      "photoUploads": true
-    }
+    "timezone": "Asia/Kolkata"
   },
   "events": [
     {

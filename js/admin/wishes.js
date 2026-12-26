@@ -1,4 +1,4 @@
-import { formatDate, h, picture } from '../utils.js';
+import { formatDate, h, mediaUrl, picture } from '../utils.js';
 import { act, adminRequest, confirmAction, pager, startPage, toast } from './common.js';
 
 const LABEL = { pending: 'Waiting', approved: 'On the website', rejected: 'Rejected' };
@@ -34,7 +34,7 @@ startPage('Letters', async ({ body, actions }) => {
             await load();
           }), 'btn--danger'),
           h('span', { class: 'muted' }, formatDate(wish.createdAt)))),
-      wish.photoUrl && h('a', { href: wish.photoUrl, target: '_blank', rel: 'noopener' }, picture(wish.photoUrl, { alt: `Photograph from ${wish.name}`, sizes: '128px' })))),
+      wish.photoUrl && h('a', { href: mediaUrl(wish.photoUrl), target: '_blank', rel: 'noopener' }, picture(wish.photoUrl, { alt: `Photograph from ${wish.name}`, sizes: '128px' })))),
     data.length ? pager(meta, load) : h('p', { class: 'muted' }, status.value === 'pending' ? 'No letters waiting.' : 'Nothing here yet.'));
   }
   await load();

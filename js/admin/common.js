@@ -1,5 +1,5 @@
 import { apiRequest, setCsrfToken } from '../api.js';
-import { $, coupleName, h, mediaUrl, setImage } from '../utils.js';
+import { $, coupleName, h, mediaUrl, setImage, shrinkPhoto } from '../utils.js';
 
 const PAGES = [
   ['dashboard', 'Dashboard'], ['wishes', 'Letters', 'wishes'],
@@ -101,10 +101,11 @@ export function openPreview() {
   dialog.showModal();
 }
 
-export async function upload(endpoint, file, fields = {}) {
+export async function upload(endpoint, file) {
+  const { file: ready, ...size } = await shrinkPhoto(file);
   const body = new FormData();
-  Object.entries(fields).forEach(([key, value]) => body.append(key, value));
-  body.append('file', file); // after the text fields, so the server has read them first
+  Object.entries(size).forEach(([key, value]) => body.append(key, value));
+  body.append('file', ready); // after the text fields, so the server has read them first
   return (await adminRequest(endpoint, { method: 'POST', body, timeout: 300_000 })).data;
 }
 

@@ -46,7 +46,11 @@ const LOCAL_IMAGE = /^(assets\/images\/.+?)\.webp$/;
 const CLOUDINARY = /^(https:\/\/res\.cloudinary\.com\/[^/]+\/(?:image|video)\/upload\/)(.+)$/;
 
 /** Files shipped with the site are stored as assets/..., so pages in /admin resolve them too. */
-export const mediaUrl = (url) => (url?.startsWith('assets/') ? new URL(url, siteRoot).href : url ?? '');
+export function mediaUrl(url) {
+  if (url?.startsWith('assets/')) return new URL(url, siteRoot).href;
+  if (url?.startsWith('media/')) return `${window.APP_CONFIG.API_BASE_URL}/${url}`; // kept by the backend
+  return url ?? '';
+}
 
 function sized(url, width) {
   const local = url.match(LOCAL_IMAGE);
@@ -78,6 +82,28 @@ export function picture(url, { alt = '', sizes, width, height, eager = false, ..
 export function posterFor(item) {
   if (item.posterUrl) return item.posterUrl;
   return CLOUDINARY.test(item.url) ? item.url.replace(/\.\w+$/, '.jpg') : '';
+}
+
+/**
+ * Makes a photograph web-sized before it is uploaded. Redrawing it also drops the camera's
+ * hidden details, such as where it was taken. Files the browser cannot read are sent unchanged.
+ */
+export async function shrinkPhoto(file, longest = 2000) {
+  if (!file.type.startsWith('image/')) return { file };
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, longest / Math.max(bitmap.width, bitmap.height));
+    const canvas = h('canvas', { width: Math.max(1, Math.round(bitmap.width * scale)), height: Math.max(1, Math.round(bitmap.height * scale)) });
+    const context = canvas.getContext('2d');
+    context.fillStyle = '#fff'; // JPEG has no transparency
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => { canvas.toBlob(resolve, 'image/jpeg', 0.84); });
+    if (!blob) return { file };
+    return { file: new File([blob], 'photo.jpg', { type: 'image/jpeg' }), width: canvas.width, height: canvas.height };
+  } catch {
+    return { file };
+  }
 }
 
 // ---- dates, always shown in the wedding's own timezone
