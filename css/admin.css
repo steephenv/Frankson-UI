@@ -62,7 +62,6 @@ input[type='checkbox'] { width: 1.1rem; height: 1.1rem; accent-color: var(--char
 .callout { padding: .9rem 1.1rem; background: var(--champagne); margin-bottom: 1.5rem; }
 .wish { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid #d3c4b1; }
 .wish__text { white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; margin: .5rem 0 .9rem; }
-.wish img { width: 8rem; height: 8rem; object-fit: cover; }
 .tag { display: inline-block; padding: .05rem .55rem; border-radius: 3px; background: var(--champagne); font-size: .85rem; font-weight: 500; }
 .tag--yes { background: #d5dcc9; } .tag--no { background: #e3c9c4; }
 

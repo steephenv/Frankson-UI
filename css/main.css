@@ -235,7 +235,6 @@ button.seal:hover, button:hover > .envelope .seal { scale: 1.07; }
 .letter__greeting, .letter__body, .letter__name { font-family: var(--font-script); }
 .letter__greeting { font-size: 2.3rem; line-height: 1.1; margin-bottom: 1rem; }
 .letter__body { font-size: 1.85rem; line-height: 1.32; white-space: pre-line; overflow-wrap: anywhere; }
-.letter__photo { width: min(70%, 16rem); margin: 1.5rem 0 0 auto; padding: .6rem .6rem 1.8rem; background: #fffdf9; box-shadow: 0 8px 22px -10px rgb(48 43 40 / .5); rotate: 2.5deg; }
 .letter__name { font-size: 2.4rem; line-height: 1.1; margin-top: 1.5rem; }
 .letter__relationship { color: var(--taupe); }
 
@@ -269,11 +268,6 @@ button.seal:hover, button:hover > .envelope .seal { scale: 1.07; }
 .write textarea { min-height: 12.6rem; font-family: var(--font-script); font-size: 1.9rem; line-height: 2.6rem; padding: 0; border: 0; background: repeating-linear-gradient(transparent 0 calc(2.6rem - 1px), #cbbba6 calc(2.6rem - 1px) 2.6rem) local; }
 .write textarea:focus { box-shadow: none; outline: 1px solid var(--gold); outline-offset: 8px; }
 .write__row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 2rem; margin-top: 1rem; }
-.write__photo { display: flex; align-items: center; gap: 1rem; margin: .75rem 0 1.25rem; }
-.write__photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.write__photo label { cursor: pointer; }
-.write__photo input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 4px; }
-.write__photo img { width: 4.5rem; height: 4.5rem; object-fit: cover; }
 .write__sent { display: grid; justify-items: center; text-align: center; gap: 1.5rem; padding: 2rem 0; }
 .write__sent .envelope { --w: min(70vw, 22rem); }
 .write__sent h3 { font-family: var(--font-display); font-size: 2rem; }

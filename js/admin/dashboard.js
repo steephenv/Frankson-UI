@@ -19,10 +19,10 @@ startPage('Dashboard', async ({ body, actions, admin }) => {
     waiting.length ? h('p', { class: 'callout' }, 'Not published yet: ', waiting.flatMap(([href, label], i) => [i ? ', ' : '', h('a', { href }, label)])) : '',
     h('div', { class: 'stats' },
       stat(Math.max(0, days), days > 0 ? `days until ${formatDate(data.weddingDate, data.timezone)}` : 'days to go'),
-      stat(wishes.pending, 'letters to read'), stat(wishes.approved, 'letters on the website'), stat(data.photos, 'photographs and films')),
+      stat(wishes.approved, 'letters on the website'), stat(data.photos, 'photographs and films')),
     h('div', { class: 'columns' },
-      h('section', {}, h('h2', {}, 'Letters waiting for you'), h('ul', { class: 'list' },
+      h('section', {}, h('h2', {}, 'Latest letters'), h('ul', { class: 'list' },
         data.recentWishes.map((w) => h('li', {}, h('strong', {}, w.name), `, ${w.relationship}`, h('p', { class: 'muted' }, w.message.length > 140 ? `${w.message.slice(0, 140)}…` : w.message))),
-        !data.recentWishes.length && h('li', { class: 'muted' }, 'None right now.')),
+        !data.recentWishes.length && h('li', { class: 'muted' }, 'None yet.')),
       (admin.role === 'owner' || admin.permissions.includes('wishes')) && h('a', { class: 'btn', href: 'wishes.html' }, 'Read letters'))));
 });

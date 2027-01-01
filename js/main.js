@@ -101,7 +101,11 @@ function render(site) {
   const options = { preview: isPreview };
   fillShared(wedding);
   setUpMusic(wedding);
-  if ($('#letter-form')) mountLetterForm($('#letter-form'), wedding, options);
+  const showLetters = () => {
+    if ($('#letters-post')) mountPost($('#letters-post'), wedding.couple);
+    if ($('#letter-wall')) mountLetterWall($('#letter-wall'), $('#pagination'), wedding.couple);
+  };
+  if ($('#letter-form')) mountLetterForm($('#letter-form'), wedding, { ...options, onSent: showLetters });
   if (page === 'home') {
     renderHero(wedding);
     renderChapters(wedding);
@@ -118,8 +122,7 @@ function render(site) {
     return [drawThread($('.story__track')), wedding.theme.particles && goldenDust($('.hero__particles'), wedding.theme.accent)];
   });
   // Letters load on their own, so a slow guestbook never delays the page.
-  if ($('#letters-post')) mountPost($('#letters-post'), wedding.couple);
-  if ($('#letter-wall')) mountLetterWall($('#letter-wall'), $('#pagination'), wedding.couple);
+  showLetters();
 }
 
 function setUpHeader() {

@@ -1,5 +1,5 @@
 import { apiRequest } from './api.js';
-import { $, coupleName, h, icon, monogram, picture, shrinkPhoto } from './utils.js';
+import { $, coupleName, h, icon, monogram } from './utils.js';
 import { animate, canAnimate, gsap, openDialog, openEnvelope, refreshScroll, sealEnvelope } from './animations.js';
 import { field, onSubmit } from './forms.js';
 
@@ -17,7 +17,6 @@ function letter(wish, couple) {
   return h('article', { class: 'paper letter' },
     h('p', { class: 'letter__greeting' }, `Dear ${coupleName(couple)},`),
     h('p', { class: 'letter__body' }, wish.message),
-    wish.photoUrl && h('figure', { class: 'letter__photo' }, picture(wish.photoUrl, { alt: `Photograph from ${wish.name}`, sizes: '260px' })),
     h('p', { class: 'letter__name' }, wish.name),
     h('p', { class: 'letter__relationship' }, wish.relationship));
 }
@@ -68,11 +67,11 @@ export async function mountPost(holder, couple) {
     }, envelope(monogram(couple), { from: `From ${wish.name}` }));
     return button;
   }));
-  if (canAnimate) gsap.from(holder.children, { y: 140, autoAlpha: 0, rotate: 14, stagger: 0.14, duration: 1.7, clearProps: 'all', scrollTrigger: { trigger: holder, start: 'top 80%', once: true } });
+  if (canAnimate && wishes.length) gsap.from(holder.children, { y: 140, autoAlpha: 0, rotate: 14, stagger: 0.14, duration: 1.7, clearProps: 'all', scrollTrigger: { trigger: holder, start: 'top 80%', once: true } });
   refreshScroll();
 }
 
-/** Every approved letter, a page at a time. */
+/** Every letter on the website, a page at a time. */
 export function mountLetterWall(wall, pager, couple) {
   const load = async (page, { focus = false } = {}) => {
     let result;
@@ -98,7 +97,8 @@ export function mountLetterWall(wall, pager, couple) {
   load(1);
 }
 
-export function mountLetterForm(holder, { couple, publication }, { preview = false } = {}) {
+/** onSent runs after a letter is stored, so the page can show it straight away. */
+export function mountLetterForm(holder, { couple, publication }, { preview = false, onSent } = {}) {
   if (!publication.guestbookOpen) {
     holder.replaceChildren(h('p', { class: 'letters__note' }, 'The guestbook is now closed. Thank you for every word.'));
     return;
@@ -108,20 +108,7 @@ export function mountLetterForm(holder, { couple, publication }, { preview = fal
   const messageField = field('Your message', message);
   messageField.firstChild.className = 'visually-hidden';
 
-  const photo = h('input', { type: 'file', name: 'photo', id: 'letter-photo', accept: 'image/jpeg,image/png,image/webp' });
-  const thumb = h('img', { alt: 'Your chosen photograph', hidden: true });
-  const photoLabel = h('label', { class: 'link', for: 'letter-photo' }, 'Add a photograph');
-  const remove = h('button', { class: 'link', type: 'button', hidden: true, onclick: () => { photo.value = ''; photo.dispatchEvent(new Event('change')); } }, 'Remove');
   const status = h('p', { class: 'form-status', role: 'alert' });
-  photo.addEventListener('change', () => {
-    const file = photo.files[0];
-    status.textContent = '';
-    URL.revokeObjectURL(thumb.src);
-    if (file) thumb.src = URL.createObjectURL(file); else thumb.removeAttribute('src');
-    thumb.hidden = !file;
-    remove.hidden = !file;
-    photoLabel.textContent = file ? 'Change photograph' : 'Add a photograph';
-  });
 
   const form = h('form', { class: 'paper write__paper' },
     h('p', { class: 'write__greeting' }, `Dear ${names},`),
@@ -130,7 +117,6 @@ export function mountLetterForm(holder, { couple, publication }, { preview = fal
       field('Your name', h('input', { name: 'name', maxlength: 80, autocomplete: 'name', required: true })),
       field('How you know us', h('input', { name: 'relationship', maxlength: 80, required: true }))),
     h('div', { class: 'trap', 'aria-hidden': 'true' }, h('label', {}, 'Website', h('input', { name: 'website', tabindex: -1, autocomplete: 'off' }))),
-    h('div', { class: 'write__photo' }, photo, photoLabel, thumb, remove),
     status,
     h('button', { class: 'button', type: 'submit' }, 'Seal and send'));
 
@@ -138,14 +124,14 @@ export function mountLetterForm(holder, { couple, publication }, { preview = fal
     busy: 'Sending your letter',
     async submit() {
       if (preview) throw new Error('This is a preview, so letters cannot be sent from here.');
-      const body = new FormData(form);
-      if (photo.files[0]) body.set('photo', (await shrinkPhoto(photo.files[0], 1400)).file); else body.delete('photo');
+      const body = Object.fromEntries(new FormData(form));
       const { message: confirmation } = await apiRequest('/wishes', { method: 'POST', body });
+      onSent?.();
       const sent = envelope(monogram(couple), { blank: true });
       const heading = h('h3', { tabindex: '-1' }, 'Sealed with love');
       const height = form.offsetHeight;
       const panel = h('div', { class: 'write__sent' }, sent, heading, h('p', {}, confirmation),
-        h('button', { class: 'link link--light', type: 'button', onclick: () => mountLetterForm(holder, { couple, publication }) }, 'Write another letter'));
+        h('button', { class: 'link link--light', type: 'button', onclick: () => mountLetterForm(holder, { couple, publication }, { onSent }) }, 'Write another letter'));
       if (canAnimate) await gsap.to(form, { scaleY: 0.12, scaleX: 0.5, autoAlpha: 0, duration: 0.7, ease: 'power3.in' });
       holder.firstChild.replaceChildren(panel);
       heading.focus({ preventScroll: true });
